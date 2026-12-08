@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #12263a;
+  --marigold: #f4a62a;
+  --paper: #f1e9d2;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-marigold: var(--marigold);
+  --color-paper: var(--paper);
+  --font-sans: var(--font-dm);
+  --font-display: var(--font-bricolage);
+  --font-mono: var(--font-plex);
+}
+
+body {
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-dm), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+.slide-in {
+  animation: slide-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.grow-x {
+  transform-origin: left;
+  animation: grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.grow-y {
+  transform-origin: bottom;
+  animation: grow-y 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+.skeleton {
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, #e6eaf0 25%, #f3f5f8 50%, #e6eaf0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes ping-dot {
+  0%        { transform: scale(1);   opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.ping-dot { animation: ping-dot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+@keyframes pop {
+  0%   { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+.pop { animation: pop 0.25s ease-out both; }
+
+/* Cards that lift on hover */
+.lift {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -16px rgba(18, 38, 58, 0.4);
+  border-color: rgba(244, 166, 42, 0.55);
+}
+
+/* Soft glow behind the hero card */
+@keyframes breathe {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%      { opacity: 0.8;  transform: scale(1.15); }
+}
+.glow { animation: breathe 6s ease-in-out infinite; }
+
+/* ---------- CIGEN pill buttons (soft light sweep on hover) ---------- */
+.pill-btn {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.pill-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: skewX(-18deg);
+  transition: left 1s ease;
+}
+.pill-btn:hover {
+  transform: translateY(-1px);
+  background-color: rgba(28, 23, 19, 0.86);
+  box-shadow: 0 6px 16px rgba(28, 23, 19, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.pill-btn:hover::after { left: 120%; }
+.pill-btn:active { transform: translateY(0) scale(0.98); }
+
+/* A new order pops in, then pulses an orange ring three times */
+@keyframes order-pop {
+  0%   { opacity: 0; transform: scale(0.82) translateY(26px); }
+  60%  { opacity: 1; transform: scale(1.04) translateY(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes order-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(224, 97, 47, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(224, 97, 47, 0); }
+}
+.order-new {
+  animation: order-pop 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both, order-ring 1.4s ease-out 0.6s 3;
+}
+
+/* "Preparing" tile: boiling water */
+@keyframes wave-move {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.wave { animation: wave-move 3.2s linear infinite; }
+@keyframes bubble-up {
+  0%   { transform: translateY(0) scale(0.5); opacity: 0; }
+  15%  { opacity: 0.85; }
+  85%  { opacity: 0.7; }
+  100% { transform: translateY(-52px) scale(1.1); opacity: 0; }
+}
+.bubble {
+  position: absolute;
+  bottom: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  opacity: 0;
+  animation: bubble-up 2.4s ease-in infinite;
+}
+
+/* "Ready" tile: soft ripples around the check */
+@keyframes ripple-out {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #3e8e5a;
+  opacity: 0;
+  animation: ripple-out 2.6s ease-out infinite;
+}
+
+/* Sales chart bars hover */
+.bar { transition: filter 0.2s ease; }
+.bar:hover { filter: brightness(1.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Drifting, merging glow orbs (see GlowOrbs). Odd loop lengths so the pattern keeps changing. */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.orb-a { animation: orb-a 29s ease-in-out infinite; }
+.orb-b { animation: orb-b 37s ease-in-out infinite; animation-delay: -11s; }
+.orb-c { animation: orb-c 23s ease-in-out infinite; animation-delay: -7s; }
+@keyframes orb-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  18%  { transform: translate(70%, 12%) scale(1.15); }
+  41%  { transform: translate(38%, 58%) scale(0.88); }
+  63%  { transform: translate(95%, 40%) scale(1.1); }
+  82%  { transform: translate(-12%, 30%) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes orb-b {
+  0%   { transform: translate(0, 0) scale(1); }
+  22%  { transform: translate(-75%, 30%) scale(0.9); }
+  47%  { transform: translate(-30%, -25%) scale(1.15); }
+  71%  { transform: translate(-90%, -10%) scale(1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes orb-c {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(-60%, -45%) scale(1.2); }
+  52%  { transform: translate(55%, -70%) scale(0.9); }
+  78%  { transform: translate(20%, -20%) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
